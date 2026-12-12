@@ -27,3 +27,10 @@ def read_index(request: Request):
 @app.post("/calculate", response_model=ExcavatorResult)
 def calculate(data: ExcavatorInput):
     return calculate_productivity(data)
+
+
+
+@app.get("/english1")
+def english_presentation():
+    from fastapi.responses import FileResponse
+    return FileResponse("app/static/index.html")
